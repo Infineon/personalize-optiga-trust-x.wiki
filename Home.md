@@ -6,7 +6,11 @@
   * [Usage examples for binaries](#usage_examples)
   * [Common prerequisites](#prerequisites)
   * [Issuing Certificates with OpenSSL](#issuing_certificates_openssl)
+     * [Manually](#issuing_certificates_openssl)
+     * [Using scripts]
   * [Issuing Certificates with AWS IoT Core](#issuing_certificates_awsiotcli)
+     * [Manually](#issuing_certificates_awsiotcli)
+     * [Using scripts]
 
 [tocend]: # (toc end)
 
