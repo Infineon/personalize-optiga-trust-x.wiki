@@ -319,7 +319,7 @@ $ openssl ec –aes256 –in private/ca.key.pem –out private/ca.key.pem
 Generate the CA certificate using the previously generated (encrypted) private key: 
 
 ```console
-openssl req –config root_openssl.cnf –key private/ca.key.pem –new –x509 –days 7300 –sha256 –extensions v3_ca –out certs/ca.cert.pem  
+$ openssl req –config root_openssl.cnf –key private/ca.key.pem –new –x509 –days 7300 –sha256 –extensions v3_ca –out certs/ca.cert.pem  
 ```
 
 It is safer to use at least two dependent CA-structures, where a higher CA has longer lifetime and higher security settings. That means, the root-CA should not be used for signing client certificates but for signing certificates of a second, underlying CA. For this particular AppNote we demonstrate an one CA setup, however it can be easily extended to use another intermediate CA 
