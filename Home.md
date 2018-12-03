@@ -307,7 +307,7 @@ Now, the structure of the Root-CA is defined, a certificate for a functional CA 
 Generate the ECC keypair for the CA:
 
 ```console
-$ openssl ecparam –genkey –name prime256v1 –out private/ca.key.pem 
+$ openssl ecparam -name prime256v1 -genkey -out private/ca.key.pem 
 ```
 
 Optional: Encrypt the keypair:
