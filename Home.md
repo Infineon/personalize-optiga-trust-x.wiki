@@ -2,7 +2,7 @@
 # Issuing Certificates with OpenSSL
 
 <a name="issuing_certificates_awsiotcli"></a>
-# Issuing Certificates for AWS IoT Core
+# Issuing Certificates with AWS IoT Core
 
 Using this repository you can generate a new CSR which can be used to issue a new X.509 certificate signed by an AWS IoT Core Server.
 For this you need to install an [AWS Command Line Interface](AWS Command Line Interface) which is availble as a packet for many platforms; e.g. it can be installed on Raspberry Pi by using the following [guidance](https://iotbytes.wordpress.com/aws-iot-cli-on-raspberry-pi/) [_Note: you need to have a valid AWS account for this_].
