@@ -3,7 +3,7 @@
 [tocstart]: # (toc start)
 
   * [Build from sources](#build_from_sources)
-  * [Build from sources](#usage_examples)
+  * [Usage examples for binaries](#usage_examples)
   * [Common prerequisites](#prerequisites)
   * [Issuing Certificates with OpenSSL](#issuing_certificates_openssl)
   * [Issuing Certificates with AWS IoT Core](#issuing_certificates_awsiotcli)
