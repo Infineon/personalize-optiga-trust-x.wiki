@@ -341,7 +341,135 @@ It is safer to use at least two dependent CA-structures, where a higher CA has l
 ## Personalize the Trust X
 
 ```console
+sudo ./optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
+Data read:
+{
+        "CN":   "AWS IoT Certificate",
+        "O":    "Infineon Technologies AG",
+        "C":    "DE",
+        "ST":   "Germany"
+}
+CN=AWS IoT Certificate,O=Infineon Technologies AG,C=DE,ST=Germany
+OPTIGA(TM) Trust X initialized.
+Keypair generated.
+Public key is
+0437D3DAA6ED12EDAF08599DE16D9F6BC5F5B7650A1F05494857FCAB139ED3B224BD5ED5031FDB850736A87B03CF577791D11C3EEBACB4C9B6A1A5F95967
+  . Seeding the random number generator...
+  . Checking subject name...
+  . Loading the private key ...
+  . Writing the certificate request ...
+OPTIGA(TM) Trust X Signature generation
+3045022100DED6528EFB95334E511FE8C88D2699F12684B4B1B484560144101F35A004301202205FB57E9309290A8D9BFF1EE89F0128D8C8206F2A234F7BAA95917429DE1EC2 Size 71
+ok
+```
 
+```console
+$ openssl ca -config root_openssl.cnf -extensions usr_cert -policy policy_loose -in ../IO_files/optiga.csr -out ../IO_files/optiga_certificate.pem
+Using configuration from root_openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 4097 (0x1001)
+        Validity
+            Not Before: Dec  3 16:21:14 2018 GMT
+            Not After : Dec 13 16:21:14 2019 GMT
+        Subject:
+            countryName               = DE
+            stateOrProvinceName       = Germany
+            organizationName          = Infineon Technologies AG
+            commonName                = AWS IoT Certificate
+        X509v3 extensions:
+            X509v3 Basic Constraints:
+                CA:FALSE
+            Netscape Cert Type:
+                SSL Client, S/MIME
+            Netscape Comment:
+                OpenSSL Generated Client Certificate
+            X509v3 Subject Key Identifier:
+                45:28:2E:A0:3D:27:07:8F:1F:EB:34:6B:C9:56:90:EB:C4:43:36:93
+            X509v3 Authority Key Identifier:
+                keyid:F3:C1:32:3B:43:C3:AD:36:B1:AD:11:22:8B:1B:74:C1:C6:53:F5:A6
+
+            X509v3 Key Usage: critical
+                Digital Signature, Non Repudiation, Key Encipherment
+            X509v3 Extended Key Usage:
+                TLS Web Client Authentication, E-mail Protection
+Certificate is to be certified until Dec 13 16:21:14 2019 GMT (375 days)
+Sign the certificate? [y/n]:y
+
+
+1 out of 1 certificate requests certified, commit? [y/n]y
+Write out database with 1 new entries
+Data Base Updated
+```
+
+```console
+$ cat ../IO_files/optiga_certificate.pem
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 4097 (0x1001)
+    Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=DE, ST=Germany, O=Infineon Technologies AG
+        Validity
+            Not Before: Dec  3 16:21:14 2018 GMT
+            Not After : Dec 13 16:21:14 2019 GMT
+        Subject: C=DE, ST=Germany, O=Infineon Technologies AG, CN=AWS IoT Certificate
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:37:d3:da:a6:ed:13:12:ed:af:08:59:9d:e1:6d:
+                    9f:6b:c5:f5:b7:65:0a:1f:05:49:48:57:fc:ab:3a:
+                    13:9e:d3:b2:24:bd:5e:d5:03:1f:db:85:07:36:a8:
+                    7b:03:cf:57:77:91:d1:1c:1c:3e:eb:ac:b4:c9:b6:
+                    a1:a5:f9:59:67
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints:
+                CA:FALSE
+            Netscape Cert Type:
+                SSL Client, S/MIME
+            Netscape Comment:
+                OpenSSL Generated Client Certificate
+            X509v3 Subject Key Identifier:
+                45:28:2E:A0:3D:27:07:8F:1F:EB:34:6B:C9:56:90:EB:C4:43:36:93
+            X509v3 Authority Key Identifier:
+                keyid:F3:C1:32:3B:43:C3:AD:36:B1:AD:11:22:8B:1B:74:C1:C6:53:F5:A6
+
+            X509v3 Key Usage: critical
+                Digital Signature, Non Repudiation, Key Encipherment
+            X509v3 Extended Key Usage:
+                TLS Web Client Authentication, E-mail Protection
+    Signature Algorithm: ecdsa-with-SHA256
+         30:46:02:21:00:d9:96:b0:f0:0e:2b:9d:1d:61:0f:33:01:ed:
+         d5:a6:6d:39:53:93:41:44:19:39:05:f9:8d:38:30:84:3c:d8:
+         4c:02:21:00:ad:1c:c8:47:9b:00:47:b0:b3:cf:e8:33:a3:c8:
+         16:02:c2:0d:b4:05:a9:06:cf:48:2b:2e:8d:1a:da:f5:de:25
+-----BEGIN CERTIFICATE-----
+MIICWTCCAf6gAwIBAgICEAEwCgYIKoZIzj0EAwIwQjELMAkGA1UEBhMCREUxEDAO
+BgNVBAgMB0dlcm1hbnkxITAfBgNVBAoMGEluZmluZW9uIFRlY2hub2xvZ2llcyBB
+RzAeFw0xODEyMDMxNjIxMTRaFw0xOTEyMTMxNjIxMTRaMGAxCzAJBgNVBAYTAkRF
+MRAwDgYDVQQIEwdHZXJtYW55MSEwHwYDVQQKExhJbmZpbmVvbiBUZWNobm9sb2dp
+ZXMgQUcxHDAaBgNVBAMTE0FXUyBJb1QgQ2VydGlmaWNhdGUwWTATBgcqhkjOPQIB
+BggqhkjOPQMBBwNCAAQ309qm7RMS7a8IWZ3hbZ9rxfW3ZQofBUlIV/yrOhOe07Ik
+vV7VAx/bhQc2qHsDz1d3kdEcHD7rrLTJtqGl+Vlno4HFMIHCMAkGA1UdEwQCMAAw
+EQYJYIZIAYb4QgEBBAQDAgWgMDMGCWCGSAGG+EIBDQQmFiRPcGVuU1NMIEdlbmVy
+YXRlZCBDbGllbnQgQ2VydGlmaWNhdGUwHQYDVR0OBBYEFEUoLqA9JwePH+s0a8lW
+kOvEQzaTMB8GA1UdIwQYMBaAFPPBMjtDw602sa0RIosbdMHGU/WmMA4GA1UdDwEB
+/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwCgYIKoZIzj0E
+AwIDSQAwRgIhANmWsPAOK50dYQ8zAe3Vpm05U5NBRBk5BfmNODCEPNhMAiEArRzI
+R5sAR7Czz+gzo8gWAsINtAWpBs9IKy6NGtr13iU=
+-----END CERTIFICATE-----
+```
+
+```console
+$ openssl x509 --in ../IO_files/optiga_certificate.pem --inform PEM --out ../IO_files/optiga_certificate.der --outform DER
+```
+
+```console
+$ openssl x509 --in ../IO_files/optiga_certificate.pem --inform PEM --out ../IO_files/optiga_certificate.der --outform DER
 ```
 
 [Top](#top)
@@ -416,23 +544,24 @@ $ openssl x509 --in optiga.pem --inform PEM --out optiga.der --outform DER
 ```
 
 ```console
-$ sudo ../executables/optiga_upload_crt -f /dev              /i2c-1 -c optiga.der
+$  sudo ../executables/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/optiga_certificate.der
 OPTIGA(TM) Trust X initialized.
 
 ********************    Certificate read        ********************
-Length: 724
-
-********************    Parsing certificate     ********************
+Length: 605
+30 82 02 59 30 82 01 FE A0 03 02 01 02 02 02 10 01 30 0A 06 08 2A 86 48 CE 3D 04 03 02 30 42 31 0B 30 09 06 03 55 04 06 13 02 44 45 31 10 30 0E 06 03 55 04 08 0C 07 47 65 72 6D 61 6E 79 31 21 30 1F 06 03 55 04 0A 0C 18 49 6E 66 69 6E 65 6F 6E 20 54 65 63 68 6E 6F 6C 6F 67 69 65 73 20 41 47 30 1E 17 0D 31 38 31 32 30 33 31 36 32 31 31 34 5A 17 0D 31 39 31 32 31 33 31 36 32 31 31 34 5A 30 60 31 0B 30 09 06 03 55 04 06 13 02 44 45 31 10 30 0E 06 03 55 04 08 13 07 47 65 72 6D 61 6E 79 31 21 30 1F 06 03 55 04 0A 13 18 49 6E 66 69 6E 65 6F 6E 20 54 65 63 68 6E 6F 6C 6F 67 69 65 73 20 41 47 31 1C 30 1A 06 03 55 04 03 13 13 41 57 53 20 49 6F 54 20 43 65 72 74 69 66 69 63 61 74 65 30 59 30 13 06 07 2A 86 48 CE 3D 02 01 06 08 2A 86 48 CE 3D 03 01 07 03 42
+********************    END     ********************
 cert. version     : 3
-serial number     : 50:76:AE:19:E0:A3:98:06:75:03:91:5F:4E:58:34:B5:DA:A9:94:06
-issuer name       : OU=Amazon Web Services O=Amazon.com Inc. L=Seattle ST=Washington C=US
-subject name      : CN=AWS IoT Certificate, O=Infineon Technologies AG, C=DE, ST=Germany
-issued  on        : 2018-12-03 11:32:12
-expires on        : 2049-12-31 23:59:59
-signed using      : RSA with SHA-256
+serial number     : 10:01
+issuer name       : C=DE, ST=Germany, O=Infineon Technologies AG
+subject name      : C=DE, ST=Germany, O=Infineon Technologies AG, CN=AWS IoT Certificate
+issued  on        : 2018-12-03 16:21:14
+expires on        : 2019-12-13 16:21:14
+signed using      : ECDSA with SHA256
 EC key size       : 256 bits
-basic constraints : CA=false
-key usage         : Digital Signature
+cert. type        : SSL Client, Email
+key usage         : Digital Signature, Non Repudiation, Key Encipherment
+ext key usage     : TLS Web Client Authentication, E-mail Protection
 
 ********************    END     ********************
 
