@@ -256,13 +256,79 @@ Assuming that you:
 <a name="issuing_certificates_openssl"></a>
 # Issuing Certificates with OpenSSL and own Public Key Infrastructure (PKI)
 
+## Implementation of PKI
+A public key infrastructure (PKI), or for the most if it, a certificate authority (CA) is used to issue certificates. To personalize the Trust X, customer specific certificates are used. That means, a CA is needed to issue your own certificates. A guide to set up such a CA is given in the next section. The creation of the CA is done using OpenSSL on a Raspberry Pi, as mentioned before. In general, a folder structure as seen below is created:
+```
+.
++-- ca
+    +-- root_openssl.cnf
+    +-- index.txt
+    +-- serial
+    +-- certs
+    |   +-- root.cert.pem
+    +-- newcerts
+    |   +-- r.cert1000.pem
+    |   +-- r.cert1001.pem
+    +-- private
+    |   +-- root.key.pem
+    +-- crl
+       +-- revoked.1002.pem
+```
+
 ## Manual implementation 
 
-Prepare the Root-CA directory with the following sequence of commands:
+Prepare the Root-CA directory with the following sequence of commands (assuming you are in the root folder of the repository):
 
 ```console
-pi@raspberrypi:~/personalize-optiga-trust-x/ $
+$ mkdir ca
+$ cd ca
+$ mkdir certs crl newcerts private
+$ chmod 700 private
+$ touch index.txt
+$ echo 1000 > serial
 ``` 
+
+The CA is working based on the OpenSSL configuration file. By modifying the configuration file, it is possible to specify, how a certification is exectuded. A sample of a configuration file, both for the root-CA and the intermediate-CA, that will be implemented later on, will be provided with the Application Note as reference (root_openssl.cnf)
+
+Copy the root-configuration file with
+
+```console
+$ cp ../IO_files/root_openssl.cnf ./
+``` 
+
+To edit the configuration file use the following command.
+
+```console
+$ nano root_openssl.cnf
+```
+
+Now, the structure of the Root-CA is defined, a certificate for a functional CA is needed. First, the cryptographic root key pair is created. The key is stored in the file `private/ca.key.pem`. Then the key is used to create a self-signed CA certificate ca.cert.pem. In a production environment, this pair of information, the Certificate and especially the keypair must be stored securely. The keypair can be password encrypted. 
+
+Generate the ECC keypair for the CA:
+
+```console
+$ openssl ecparam –genkey –name prime256v1 –out private/ca.key.pem 
+```
+
+Optional: Encrypt the keypair:
+
+```console
+$ openssl ec –aes256 –in private/ca.key.pem –out private/ca.key.pem 
+```
+
+Generate the CA certificate using the previously generated (encrypted) private key: 
+
+```console
+openssl req –config root_openssl.cnf –key private/ca.key.pem –new –x509 –days 7300 –sha256 –extensions v3_ca –out certs/ca.cert.pem  
+```
+
+It is safer to use at least two dependent CA-structures, where a higher CA has longer lifetime and higher security settings. That means, the root-CA should not be used for signing client certificates but for signing certificates of a second, underlying CA. For this particular AppNote we demonstrate an one CA setup, however it can be easily extended to use another intermediate CA 
+
+## Personalize the Trust X
+
+```console
+
+```
 
 [Top](#top)
 
