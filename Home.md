@@ -2,9 +2,9 @@
 
 [tocstart]: # (toc start)
 
+  * [Common prerequisites](#prerequisites)
   * [Build from sources](#build_from_sources)
   * [Usage examples for binaries](#usage_examples)
-  * [Common prerequisites](#prerequisites)
   * [Issuing Certificates with OpenSSL](#issuing_certificates_openssl)
      * [Manually](#issuing_certificates_openssl)
      * [Using scripts]
@@ -13,6 +13,22 @@
      * [Using scripts]
 
 [tocend]: # (toc end)
+
+<a name="prerequisites"></a>
+# Common prerequisites
+
+Assuming that you:
+* Connected OPTIGA™ Trust X to the main board
+  * if you OPTIGA™ Trust X board has reset and power control lines, you need to define them in the [pal_ifx_i2c_config.c](https://github.com/Infineon/optiga-trust-x/blob/7bb45810fe166e74683aa74fdd2394a1744c455e/pal/linux/pal_ifx_i2c_config.c#L46) file
+  * An example connection with OPTIGA™ Trust X Evaluation Kit Adapter and RPi3 is following (OPTIGA™ Trust X on the left side, RPi3 on the right side):
+    * VDD 3.3v [Pin# 37] - 3.3v PWR [Pin# 1]
+    * SDA [Pin# 31] - I2C1 SDA [Pin# 3]
+    * SCL [Pin# 29] - I2C1 SCL [Pin# 5]
+    * RST [Pin# 27] - RST [Pin# 11] _optional, if your board doesn't have this pin_
+    * VCC [Pin# 26] - 3.3v VCC [Pin# 13] _optional if your board doesn't have this pin_
+    * GND [Pin# 35] - GND [Pin# 39]
+    * VCC line is required to control whether the security chip will be powered up or not.
+* Have executables available after building the code from sources as describe in the readme
 
 <a name="build_from_sources"></a>
 # Build from sources
@@ -240,22 +256,6 @@ In order to convert PEM encoded certificate into DER encoded certificate you can
 $ openssl x509 -in certificate_in_pem.pem -inform PEM -out certificate_in_der.der -outform DER
 
 ```
-
-<a name="prerequisites"></a>
-# Common prerequisites
-
-Assuming that you:
-* Connected OPTIGA™ Trust X to the main board
-  * if you OPTIGA™ Trust X board has reset and power control lines, you need to define them in the [pal_ifx_i2c_config.c](https://github.com/Infineon/optiga-trust-x/blob/7bb45810fe166e74683aa74fdd2394a1744c455e/pal/linux/pal_ifx_i2c_config.c#L46) file
-  * An example connection with OPTIGA™ Trust X Evaluation Kit Adapter and RPi3 is following (OPTIGA™ Trust X on the left side, RPi3 on the right side):
-    * VDD 3.3v [Pin# 37] - 3.3v PWR [Pin# 1]
-    * SDA [Pin# 31] - I2C1 SDA [Pin# 3]
-    * SCL [Pin# 29] - I2C1 SCL [Pin# 5]
-    * RST [Pin# 27] - RST [Pin# 11] _optional, if your board doesn't have this pin_
-    * VCC [Pin# 26] - 3.3v VCC [Pin# 13] _optional if your board doesn't have this pin_
-    * GND [Pin# 35] - GND [Pin# 39]
-    * VCC line is required to control whether the security chip will be powered up or not.
-* Have executables available after building the code from sources as describe in the readme
 
 <a name="issuing_certificates_openssl"></a>
 # Issuing Certificates with OpenSSL and own Public Key Infrastructure (PKI)
