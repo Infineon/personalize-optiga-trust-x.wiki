@@ -226,7 +226,7 @@ Your binaries are ready to be used and can be found in the folder executables in
 # Usage examples for binaries
 
 ```console
-$ ./optiga_generate_csr -f /dev/i2c-1 -o optiga.csr -i ../IO_files/config.jsn
+$ ./optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
 ```
 * `-f /dev/i2c-1` Path to the i2c device to which # Infineon's OPTIGA&trade; Trust X is connected
 * `-o optiga.csr` Path to a file, where a generated Certificate Signing Request will be stored
@@ -244,7 +244,7 @@ Example `config.jsn`:
 ```
 
 ```console
-$ ./optiga_upload_crt -f /dev/i2c-1 -c certificate_in_der.der -o 0xE0E1
+$ ./optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/certificate_in_der.der -o 0xE0E1
 ```
 * `-f /dev/i2c-1` Path to the i2c device to which # Infineon's OPTIGA&trade; Trust X is connected
 * `-c certificate_in_der.der` DER encoded certificate which you want to upload to the device
@@ -253,7 +253,7 @@ $ ./optiga_upload_crt -f /dev/i2c-1 -c certificate_in_der.der -o 0xE0E1
 In order to convert PEM encoded certificate into DER encoded certificate you can use the following command
 
 ```console
-$ openssl x509 -in certificate_in_pem.pem -inform PEM -out certificate_in_der.der -outform DER
+$ openssl x509 -in ../IO_files/certificate_in_pem.pem -inform PEM -out ../IO_files/certificate_in_der.der -outform DER
 
 ```
 
@@ -347,7 +347,7 @@ It is safer to use at least two dependent CA-structures, where a higher CA has l
 ## Personalize the Trust X
 
 ```console
-sudo ./optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
+$ sudo ./optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
 Data read:
 {
         "CN":   "AWS IoT Certificate",
@@ -475,7 +475,32 @@ $ openssl x509 --in ../IO_files/optiga_certificate.pem --inform PEM --out ../IO_
 ```
 
 ```console
-$ openssl x509 --in ../IO_files/optiga_certificate.pem --inform PEM --out ../IO_files/optiga_certificate.der --outform DER
+$ sudo ../executables/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/optiga_certificate.der
+OPTIGA(TM) Trust X initialized.
+
+********************    Certificate read        ********************
+Length: 605
+30 82 02 59 30 82 01 FE A0 03 02 01 02 02 02 10 01 30 0A 06 08 2A 86 48 CE 3D 04 03 02 30 42 31 0B 30 09 06 03 55 04 06 13 02 44 45 31 10 30 0E 06 03 55 04 08 0C 07 47 65 72 6D 61 6E 79 31 21 30 1F 06 03 55 04 0A 0C 18 49 6E 66 69 6E 65 6F 6E 20 54 65 63 68 6E 6F 6C 6F 67 69 65 73 20 41 47 30 1E 17 0D 31 38 31 32 30 33 31 36 32 31 31 34 5A 17 0D 31 39 31 32 31 33 31 36 32 31 31 34 5A 30 60 31 0B 30 09 06 03 55 04 06 13 02 44 45 31 10 30 0E 06 03 55 04 08 13 07 47 65 72 6D 61 6E 79 31 21 30 1F 06 03 55 04 0A 13 18 49 6E 66 69 6E 65 6F 6E 20 54 65 63 68 6E 6F 6C 6F 67 69 65 73 20 41 47 31 1C 30 1A 06 03 55 04 03 13 13 41 57 53 20 49 6F 54 20 43 65 72 74 69 66 69 63 61 74 65 30 59 30 13 06 07 2A 86 48 CE 3D 02 01 06 08 2A 86 48 CE 3D 03 01 07 03 42
+********************    END     ********************
+cert. version     : 3
+serial number     : 10:01
+issuer name       : C=DE, ST=Germany, O=Infineon Technologies AG
+subject name      : C=DE, ST=Germany, O=Infineon Technologies AG, CN=AWS IoT Certificate
+issued  on        : 2018-12-03 16:21:14
+expires on        : 2019-12-13 16:21:14
+signed using      : ECDSA with SHA256
+EC key size       : 256 bits
+cert. type        : SSL Client, Email
+key usage         : Digital Signature, Non Repudiation, Key Encipherment
+ext key usage     : TLS Web Client Authentication, E-mail Protection
+
+********************    END     ********************
+
+********************    Writing certificate     ********************
+
+Certificate successfully written
+
+********************    END     ********************
 ```
 
 [Top](#top)
