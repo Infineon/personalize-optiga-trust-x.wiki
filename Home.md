@@ -267,6 +267,7 @@ A public key infrastructure (PKI), or for the most if it, a certificate authorit
 +-- ca
     +-- root_openssl.cnf
     +-- index.txt
+    +-- index.txt.attr
     +-- serial
     +-- certs
     |   +-- root.cert.pem
