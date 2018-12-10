@@ -545,7 +545,7 @@ $ aws iot create-certificate-from-csr --region <your-region-eg-us-east-2> --cert
 ```
 
 ```console
-$ aws iot describe-certificate --region <your-region-eg-us-east-2> --certificate-id 2a8dc85a6c1c9e54446c96b1156505713f1204589e98082a21dd77b526ddc649 --output text --query certificateDescription.certificatePem > optiga.pem
+$ aws iot describe-certificate --region <your-region-eg-us-east-2> --certificate-id <certificateId-from-previous-command-eg-2a8dc85a6c1c9e54446c96b1156505713f1204589e98082a21dd77b526ddc649> --output text --query certificateDescription.certificatePem > optiga.pem
 ```
 
 ```console
