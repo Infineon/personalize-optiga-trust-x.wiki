@@ -575,7 +575,7 @@ $ openssl x509 --in optiga.pem --inform PEM --out optiga.der --outform DER
 ```
 
 ```console
-$  sudo ../executables/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/optiga_certificate.der
+$  sudo ../executables/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/optiga.der
 OPTIGA(TM) Trust X initialized.
 
 ********************    Certificate read        ********************
