@@ -508,6 +508,7 @@ Certificate successfully written
 <a name="issuing_certificates_awsiotcli"></a>
 # Issuing Certificates with AWS IoT Core
 
+## Manually
 Using this repository you can generate a new CSR which can be used to issue a new X.509 certificate signed by an AWS IoT Core Server.
 Additionally to the requirements mentioned above ypu need to install an [AWS Command Line Interface](AWS Command Line Interface) which is available as a packet for many platforms; e.g. it can be installed on Raspberry Pi by using the following [guidance](https://iotbytes.wordpress.com/aws-iot-cli-on-raspberry-pi/) [_Note: you need to have a valid AWS account for this_].
 
@@ -602,5 +603,32 @@ Certificate successfully written
 
 ********************    END     ********************
 ```
+
+<a name="issuing_certificates_awsiotcli_usingscripts"></a>
+** Using scripts
+This method automates the process of [Prerequisites](https://github.com/Infineon/amazon-freertos-optiga-trust-x/wiki/1.-Prerequisites) to connect to AWS IoT.
+
+### Configuration (Linux)
+0. Make sure you have completed the building sources step
+1. Open a terminal prompt
+2. Install Python 2.7.10 or later
+3. Make sure the AWS CLI is installed on your system. For more information, see [Installing the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/installing.html)
+4. Run aws configure to configure the AWS CLI. For more information, see [Configuring the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
+5. Use the following command to install the boto3 Python module: 
+```console
+$  pip install boto3
+```
+
+Open the file `configure.json` and fill in the following details:
+* thing_name : Name of the thing you want to create
+
+### To run the configuration script
+1. Open a terminal prompt
+2. Go to the <BASE_FOLDER>/scripts/aws_config_quick_start directory and run the following command:
+```console
+$  python SetupAWS.py setup
+```
+
+This script creates an IoT thing, certificate, and policy. It attaches the IoT policy to the certificate and the certificate to the IoT thing. It also also generates a keypair on OPTIGA™ Trust X device, generates a CSR based on a configuration provided in [aws_cert_config.jsn](https://github.com/Infineon/personalize-optiga-trust-x/blob/master/scripts/aws_config_quick_start/aws_cert_config.jsn) file and sign it with one of AWS IoT Core Certificate Authorities
 
 [Top](#top)
