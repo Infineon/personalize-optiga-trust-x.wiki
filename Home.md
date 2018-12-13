@@ -10,7 +10,7 @@
      * [Using scripts]
   * [Issuing Certificates with AWS IoT Core](#issuing_certificates_awsiotcli)
      * [Manually](#issuing_certificates_awsiotcli)
-     * [Using scripts]
+     * [Using scripts](#issuing_certificates_awsiotcli_usingscripts)
 
 [tocend]: # (toc end)
 
@@ -605,16 +605,16 @@ Certificate successfully written
 ```
 
 <a name="issuing_certificates_awsiotcli_usingscripts"></a>
-** Using scripts
+## Using scripts
 This method automates the process of [Prerequisites](https://github.com/Infineon/amazon-freertos-optiga-trust-x/wiki/1.-Prerequisites) to connect to AWS IoT.
 
 ### Configuration (Linux)
-0. Make sure you have completed the building sources step
-1. Open a terminal prompt
-2. Install Python 2.7.10 or later
-3. Make sure the AWS CLI is installed on your system. For more information, see [Installing the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/installing.html)
-4. Run aws configure to configure the AWS CLI. For more information, see [Configuring the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
-5. Use the following command to install the boto3 Python module: 
+1. Make sure you have completed the building sources step
+2. Open a terminal prompt
+3. Install Python 2.7.10 or later
+4. Make sure the AWS CLI is installed on your system. For more information, see [Installing the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/installing.html)
+5. Run aws configure to configure the AWS CLI. For more information, see [Configuring the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
+6. Use the following command to install the boto3 Python module: 
 ```console
 $  pip install boto3
 ```
