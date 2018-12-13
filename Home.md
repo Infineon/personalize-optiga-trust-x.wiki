@@ -514,10 +514,7 @@ Certificate successfully written
 # Issuing Certificates with AWS IoT Core
 
 <a name="issuing_certificates_awsiotcli_usingscripts"></a>
-## Using scripts
-This method automates the process of [Prerequisites](https://github.com/Infineon/amazon-freertos-optiga-trust-x/wiki/1.-Prerequisites) to connect to AWS IoT.
-
-### Configuration (Linux)
+## Using scripts (Linux)
 
 Make sure you have completed [Prerequisites](#prerequisites) step before continuing using the script.
 
