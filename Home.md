@@ -604,6 +604,13 @@ Certificate successfully written
 ********************    END     ********************
 ```
 
+```console
+$ aws iot attach-thing-principal --thing-name <your-thing-name> --principal <content-of-certificateArn-from-previous-describe-certificate-command>
+```
+```console
+$  aws iot attach-principal-policy --policy-name <your-policy-name> --principal <content-of-certificateArn-from-previous-describe-certificate-command>
+```
+
 <a name="issuing_certificates_awsiotcli_usingscripts"></a>
 ## Using scripts
 This method automates the process of [Prerequisites](https://github.com/Infineon/amazon-freertos-optiga-trust-x/wiki/1.-Prerequisites) to connect to AWS IoT.
