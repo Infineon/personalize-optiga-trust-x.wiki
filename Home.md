@@ -522,7 +522,7 @@ Certificate successfully written
 # Issuing Certificates with AWS IoT Core
 
 <a name="issuing_certificates_awsiotcli_usingscripts"></a>
-## Using scripts (Linux)
+## Using scripts (Linux/Windows)
 
 Make sure you have completed [Prerequisites](#prerequisites) step before continuing using the script.
 
