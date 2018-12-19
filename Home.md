@@ -18,15 +18,23 @@
 
 Assuming that you:
 * Connected OPTIGA™ Trust X to the main board
-  * if you OPTIGA™ Trust X board has reset and power control lines, you need to define them in the [pal_ifx_i2c_config.c](https://github.com/Infineon/optiga-trust-x/blob/7bb45810fe166e74683aa74fdd2394a1744c455e/pal/linux/pal_ifx_i2c_config.c#L46) file
-  * An example connection with OPTIGA™ Trust X Evaluation Kit Adapter and RPi3 is following (OPTIGA™ Trust X on the left side, RPi3 on the right side):
-    * VDD 3.3v [Pin# 37] - 3.3v PWR [Pin# 1]
-    * SDA [Pin# 31] - I2C1 SDA [Pin# 3]
-    * SCL [Pin# 29] - I2C1 SCL [Pin# 5]
-    * RST [Pin# 27] - RST [Pin# 11] _optional, if your board doesn't have this pin_
-    * VCC [Pin# 26] - 3.3v VCC [Pin# 13] _optional if your board doesn't have this pin_
-    * GND [Pin# 35] - GND [Pin# 39]
-    * VCC line is required to control whether the security chip will be powered up or not.
+  * Connection via USB (suing FTDI-i2c adapter)
+    * In this case no special actions are required except for installation of the FTDI/libusb drivers
+    * Windows
+      * FTDI D2XX Direct [Drivers](https://www.ftdichip.com/Drivers/D2XX.htm)
+      * Unplug and plugin your device
+    * Linux; e.g. Debian based
+      * `apt-get install libusb-1.0-0-dev libusb-1.0-0`
+  * Connection via GPIOs
+    * if you OPTIGA™ Trust X board has reset and power control lines, you need to define them in the [pal_ifx_i2c_config.c](https://github.com/Infineon/optiga-trust-x/blob/7bb45810fe166e74683aa74fdd2394a1744c455e/pal/linux/pal_ifx_i2c_config.c#L46) file
+    * An example connection with OPTIGA™ Trust X Evaluation Kit Adapter and RPi3 is following (OPTIGA™ Trust X on the left side, RPi3 on the right side):
+      * VDD 3.3v [Pin# 37] - 3.3v PWR [Pin# 1]
+      * SDA [Pin# 31] - I2C1 SDA [Pin# 3]
+      * SCL [Pin# 29] - I2C1 SCL [Pin# 5]
+      * RST [Pin# 27] - RST [Pin# 11] _optional, if your board doesn't have this pin_
+      * VCC [Pin# 26] - 3.3v VCC [Pin# 13] _optional if your board doesn't have this pin_
+      * GND [Pin# 35] - GND [Pin# 39]
+      * VCC line is required to control whether the security chip will be powered up or not.
 * Have executables available after building the code from sources as describe in the readme
 * AWS related settings:
   * Install Python 2.7.10 or later
