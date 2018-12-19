@@ -527,7 +527,12 @@ Certificate successfully written
 Make sure you have completed [Prerequisites](#prerequisites) step before continuing using the script.
 
 Open the file `configure.json` and fill in the following details:
-* thing_name : Name of the thing you want to create
+* thing_name : Name of the thing you want to create or you already have created
+* policy_name: Name of the policy you want to create or you already have created
+* certificate_objectid: Certificate Object ID on the OPTIGA™ Trust device. Possible values are `0xE0E1`,`0xE0E2`,`0xE0E3`. `0xE0E1` is default
+* privatekey_objectid: Private Key Object ID on the OPTIGA™ Trust device. Possible values are `0xE0F1`,`0xE0F2`,`0xE0F3`. `0xE0F1` is default
+* executable_path: path to your executables, whcih you get after competing the "building sources" step
+* i2c_device: In case if you have a raw communciation via GPIO you need to put here you i2c device, for instance /dev/i2c-1
 
 ### To run the configuration script
 1. Open a terminal prompt
@@ -535,7 +540,7 @@ Open the file `configure.json` and fill in the following details:
 ```console
 $  sudo python SetupAWS.py setup
 ```
-*Note: `sudo` is required as you need to get an access to hardware, which is possible either by creating according exceptions in Linux policy or by prepending your command with `sudo`
+*Note: `sudo` is required only for Linux as you need to get an access to hardware, which is possible either by creating according exceptions in Linux policy or by prepending your command with `sudo`
 
 This script creates an IoT thing, certificate, and policy. It attaches the IoT policy to the certificate and the certificate to the IoT thing. It also also generates a keypair on OPTIGA™ Trust X device, generates a CSR based on a configuration provided in [aws_cert_config.jsn](https://github.com/Infineon/personalize-optiga-trust-x/blob/master/scripts/aws_config_quick_start/aws_cert_config.jsn) file and sign it with one of AWS IoT Core Certificate Authorities
 
