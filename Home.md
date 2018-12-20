@@ -54,7 +54,12 @@ After having installed either of both, you need to open installed control consol
 $ git clone --recursive https://github.com/Infineon/personalize-optiga-trust-x
 ```
 
-If you don't plan to build from scratch you can go directly to the next section
+If you don't plan to build from scratch you can go directly to the section where you can issue a new certificate for your OPTIGA™ Trust device:
+* [Issuing Certificates with OpenSSL](#issuing_certificates_openssl)
+   * [Manually](#issuing_certificates_openssl)
+* [Issuing Certificates with AWS IoT Core](#issuing_certificates_awsiotcli)
+   * [Using scripts](#issuing_certificates_awsiotcli_usingscripts)
+   * [Manually](#issuing_certificates_awsiotcli_manually)
 
 ```console
 $ cd personalize-optiga-trust-x/source
