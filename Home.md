@@ -44,15 +44,18 @@ Assuming that you:
 
 
 <a name="build_from_sources"></a>
-# Build from sources
+# Get the code and prepare your environment
 
-In order to obtain the sources we recommend to use following command:
+This application note provides several precompiled executables for various [platfroms](https://github.com/Infineon/personalize-optiga-trust-x/tree/master/executables). You can try to use this application note without building new one.
+
+If you plan still to build the code from sources we recommend you to install [MSYS2](https://www.msys2.org/) and after a successful installation issue a command in the MSYS2 console the following command `pacman -S git git-gui`, otherwise you can install only [Git for Windows](https://gitforwindows.org/).:
+After having installed either of both, you need to open installed control console and issue there the following command
 ```console
 $ git clone --recursive https://github.com/Infineon/personalize-optiga-trust-x
 ```
 
-Prior using the perso application note you need to build required executables from provided sources.
-Copy this repository to your embedded system using any available method (USB stick, SSH transfer, SCP, etc.)
+If you don't plan to build from scratch you can go directly to the next section
+
 ```console
 $ cd personalize-optiga-trust-x/source
 $ make
