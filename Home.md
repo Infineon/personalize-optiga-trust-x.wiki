@@ -550,7 +550,7 @@ $  sudo python SetupAWS.py setup
 ```
 *Note: `sudo` is required only for Linux as you need to get an access to hardware, which is possible either by creating according exceptions in Linux policy or by prepending your command with `sudo`
 
-This script creates an IoT thing, certificate, and policy. It attaches the IoT policy to the certificate and the certificate to the IoT thing. It also also generates a keypair on OPTIGA™ Trust X device, generates a CSR based on a configuration provided in [aws_cert_config.jsn](https://github.com/Infineon/personalize-optiga-trust-x/blob/master/scripts/aws_config_quick_start/aws_cert_config.jsn) file and sign it with one of AWS IoT Core Certificate Authorities
+This script creates an IoT thing, certificate, and policy. It attaches the IoT policy to the certificate and the certificate to the IoT thing. It also also generates a keypair on OPTIGA™ Trust X device, generates a CSR based on a configuration provided in [aws_optiga_cert.jsn](https://github.com/Infineon/personalize-optiga-trust-x/blob/master/scripts/aws_config_quick_start/aws_optiga_cert.jsn) file and sign it with one of AWS IoT Core Certificate Authorities
 
 <a name="issuing_certificates_awsiotcli_manually"></a>
 ## Manually
