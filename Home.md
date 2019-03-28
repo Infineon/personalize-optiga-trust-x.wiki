@@ -16,57 +16,48 @@
 <a name="prerequisites"></a>
 # Common prerequisites
 
-Assuming that you:
-* Connected OPTIGA™ Trust X to the main board
-  * Connection via USB (using FTDI-i2c adapter)
+* You can register you OPTIGA™ Trust Shield 2Go either via a direct communication to i2c interface on any lembedd linux board: e.g. Raspberry Pi3 or via an OPTIGA™ Trust Perso Shield(link pending)
+  * **via the direct I<sup>2</sup>C interface**
+    * An example connection with OPTIGA™ Trust X Security Shield 2Go and RPi3 is below. Note: This setup is valid, if you want to provision the device using a direct i2c connection. Alternative you can use an FTDI USB/i2c converter for this.
+![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_x_rpi3_setup.jpg)
+
+  * **via the OPTIGA™ Trust Perso Shield(link pending)**
     * In this case no special actions are required except for installation of the FTDI/libusb drivers
     * Windows
       * FTDI D2XX Direct [Drivers](https://www.ftdichip.com/Drivers/D2XX.htm)
       * Unplug and plugin your device
     * Linux; e.g. Debian based
       * `apt-get install libusb-1.0-0-dev libusb-1.0-0`
-  * Connection via GPIOs
-    * if your OPTIGA™ Trust X board has reset and power control lines, you need to define them in the [pal_ifx_i2c_config.c](https://github.com/Infineon/optiga-trust-x/blob/7bb45810fe166e74683aa74fdd2394a1744c455e/pal/linux/pal_ifx_i2c_config.c#L46) file
-    * An example connection with OPTIGA™ Trust X Evaluation Kit Adapter and RPi3 is following (OPTIGA™ Trust X on the left side, RPi3 on the right side):
-      * VDD 3.3v [Pin# 37] - 3.3v PWR [Pin# 1]
-      * SDA [Pin# 31] - I2C1 SDA [Pin# 3]
-      * SCL [Pin# 29] - I2C1 SCL [Pin# 5]
-      * RST [Pin# 27] - RST [Pin# 11] _optional, if your board doesn't have this pin_
-      * VCC [Pin# 26] - 3.3v VCC [Pin# 13] _optional if your board doesn't have this pin_
-      * GND [Pin# 35] - GND [Pin# 39]
-      * VCC line is required to control whether the security chip will be powered up or not.
-* Have executables available after building the code from sources as describe in the readme
 * AWS related settings:
   * Install Python 2.7.10 or later
   * Make sure the AWS CLI is installed on your system. For more information, see [Installing the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/installing.html)
   * Run `aws configure` to configure the AWS CLI. For more information, see [Configuring the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
   * Use the following command to install the boto3 Python module: `$  pip install boto3`
+* Install [MSYS2](https://www.msys2.org/)
+  * Install Git client by executing the `pacman -S git git-gui` command in the MSYS2 environment
+  * _**Note: We recommend to use the 32bit version of the MSYS2 launcher, i.e. MSYS2 MinGW 32-bit**_ 
 
 
 <a name="build_from_sources"></a>
 # Get the code and prepare your environment
 
-This application note provides several precompiled executables for various [platforms](https://github.com/Infineon/personalize-optiga-trust-x/tree/master/executables). You can try to use this application note without building new one.
+In the MSYS2 (32 bit version) terminal launch the following command to retrieve the tool to personalize the OPTIGA™ Trust chip
 
-If you plan still to build the code from sources we recommend you to install [MSYS2](https://www.msys2.org/) and after a successful installation issue a command in the MSYS2 console the following command `pacman -S git git-gui`, otherwise you can install only [Git for Windows](https://gitforwindows.org/).:
-After having installed either of both, you need to open installed control console and issue there the following command
 ```console
 $ git clone --recursive https://github.com/Infineon/personalize-optiga-trust-x
 ```
 
-If you don't plan to build from scratch you can go directly to the section where you can issue a new certificate for your OPTIGA™ Trust device:
-* [Issuing Certificates with OpenSSL](#issuing_certificates_openssl)
-   * [Manually](#issuing_certificates_openssl)
-* [Issuing Certificates with AWS IoT Core](#issuing_certificates_awsiotcli)
-   * [Using scripts](#issuing_certificates_awsiotcli_usingscripts)
-   * [Manually](#issuing_certificates_awsiotcli_manually)
+Afterwords you need to build it:
 
 ```console
 $ cd personalize-optiga-trust-x/source
-$ make
+$ make rpi3|libusb
 ```
-During the build process you should see console output as shown below
-<details> 
+_**Note: The selection between the two options rpi3 or libusb should be taken based on the setup you would like to use. In case of a direct I<sup>2</sup>C interface please seletc the `rpi3` option, otherwise `libusb` **_ 
+
+During the build process you should see console output similar to the one below.
+
+<details>  
   <summary> Built process of mbedTLS and OPTIGA Trust X library</summary>
 
 ```console
@@ -244,10 +235,11 @@ Linking ../executables/optiga_upload_crt
 Your binaries are ready to be used and can be found in the folder executables in the root directory of your project
 
 <a name="usage_examples"></a>
-# Usage examples for binaries
+### Usage examples for binaries
 
+Assuming you have build the setup for Rapsberry Pi 3 (`make rpi3`).
 ```console
-$ ./optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
+$ sudo ../executables/rpi3_linux_arm/optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
 ```
 * `-f /dev/i2c-1` Path to the i2c device to which # Infineon's OPTIGA&trade; Trust X is connected
 * `-o optiga.csr` Path to a file, where a generated Certificate Signing Request will be stored
@@ -264,19 +256,21 @@ Example `config.jsn`:
 }
 ```
 
-```console
-$ ./optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/certificate_in_der.der -o 0xE0E1
-```
-* `-f /dev/i2c-1` Path to the i2c device to which # Infineon's OPTIGA&trade; Trust X is connected
-* `-c certificate_in_der.der` DER encoded certificate which you want to upload to the device
-* `-0 0xE0E1` Optional parameter which defines in which Obejct ID to write the given certificate
-
 In order to convert PEM encoded certificate into DER encoded certificate you can use the following command
 
 ```console
 $ openssl x509 -in ../IO_files/certificate_in_pem.pem -inform PEM -out ../IO_files/certificate_in_der.der -outform DER
 
 ```
+
+Upload the result certificate onto the security chip
+
+```console
+$ sudo ../executables/rpi3_linux_arm/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/certificate_in_der.der -o 0xE0E1
+```
+* `-f /dev/i2c-1` Path to the i2c device to which # Infineon's OPTIGA&trade; Trust X is connected
+* `-c certificate_in_der.der` DER encoded certificate which you want to upload to the device
+* `-0 0xE0E1` Optional parameter which defines in which Object ID to write the given certificate
 
 <a name="issuing_certificates_openssl"></a>
 # Issuing Certificates with OpenSSL and own Public Key Infrastructure (PKI)
@@ -559,8 +553,8 @@ Using this repository you can generate a new CSR which can be used to issue a ne
 Additionally to the requirements mentioned above ypu need to install an [AWS Command Line Interface](AWS Command Line Interface) which is available as a packet for many platforms; e.g. it can be installed on Raspberry Pi by using the following [guidance](https://iotbytes.wordpress.com/aws-iot-cli-on-raspberry-pi/) [_Note: you need to have a valid AWS account for this_].
 
 ```console
-$ cd executables
-$ sudo ./optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
+$ cd <root_folder_of_the_app_note>/executables
+$ sudo ./<platfrom_build_name>/optiga_generate_csr -f /dev/i2c-1 -o ../../IO_files/optiga.csr -i ../../IO_files/config.jsn
 Data read:
 {
         "CN":   "AWS IoT Certificate",
@@ -582,8 +576,8 @@ ok
 ```
 
 ```console
-$ cd ../IO_files
-$ aws iot create-certificate-from-csr --region <your-region-eg-us-east-2> --certificate-signing-request file://optiga.csr --set-as-active
+$ cd ../../IO_files
+$ aws iot create-certificate-from-csr --region <your-region-eg-us-east-2> --certificate-signing-request file://optiga.csr --set-as-active --query certificateDescription.certificatePem > optiga.pem
 {
     "certificateArn": "arn:aws:iot:us-east-2:<account-id>:cert/2a8dc85a6c1c9e54446c96b1156505713f1204589e98082a21dd77b526ddc649",
     "certificatePem": "-----BEGIN CERTIFICATE-----\nMIIC0DCCAbigAwIBAgIUUHauGeCjmAZ1A5FfTlg0tdqplAYwDQYJKoZIhvcNAQEL\nBQAwTTFLMEkGA1UECwxCQW1hem9uIFdlYiBTZXJ2aWNlcyBPPUFtYXpvbi5jb20g\nSW5jLiBMPVNlYXR0bGUgU1Q9V2FzaGluZ3RvbiBDPVVTMB4XDTE4MTIwMzExMzIx\nMloXDTQ5MTIzMTIzNTk1OVowYDEcMBoGA1UEAxMTQVdTIElvVCBDZXJ0aWZpY2F0\nZTEhMB8GA1UEChMYSW5maW5lb24gVGVjaG5vbG9naWVzIEFHMQswCQYDVQQGEwJE\nRTEQMA4GA1UECBMHR2VybWFueTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABKmo\nqt467VE/vP/cJ26J8kW3CzgLPZ24Hxm9OlbgcMjBGIm5Y1gtLPzDgyKd9wjFBgw9\n6LH58T4f2u6QEzCxF++jYDBeMB8GA1UdIwQYMBaAFJBlzDdR/Bj38EHXlSbFxD8B\nBoY8MB0GA1UdDgQWBBQuV99UXBw8gKzEATJYYmTqOgXXJDAMBgNVHRMBAf8EAjAA\nMA4GA1UdDwEB/wQEAwIHgDANBgkqhkiG9w0BAQsFAAOCAQEAEZDlgBfXeB+uO8bq\nTozU7Em8sSjSh7S7JoTH0BYR+7/Y4BX/ENEF3Pj3LgQfs2ybG6bY4SawGL7J+J5Z\neZbt1ycOJFTanzJcLdid0CjLYFmzJM5doOac2r4Q0fXspx5Cc7tO2ZLtkeIqIi8C\nc5kCgy7NY2cR6okuOzC+hf1OXnRfcTmxidN/r958GKbav+Q1FTSUNUMJgje/xkB+\nZV8QgfYgQlC58D1nqIK4y9t/0qIpUO0bgfSJSyjw6KcC3Hu8GdLUVbI1WnGlvGYj\nph3JvHrhAcBP4ryT4jl7r+ZazJdeo7dF9nJgjQtXduiknF/yVEzqrCYrKxLPC7WD\nIsRITg==\n-----END CERTIFICATE-----\n",
@@ -592,37 +586,11 @@ $ aws iot create-certificate-from-csr --region <your-region-eg-us-east-2> --cert
 ```
 
 ```console
-$ aws iot describe-certificate --region <your-region-eg-us-east-2> --certificate-id <certificateId-from-previous-command-eg-2a8dc85a6c1c9e54446c96b1156505713f1204589e98082a21dd77b526ddc649> --output text --query certificateDescription.certificatePem > optiga.pem
-```
-
-```console
-$ cat optiga.pem
------BEGIN CERTIFICATE-----
-MIIC0DCCAbigAwIBAgIUUHauGeCjmAZ1A5FfTlg0tdqplAYwDQYJKoZIhvcNAQEL
-BQAwTTFLMEkGA1UECwxCQW1hem9uIFdlYiBTZXJ2aWNlcyBPPUFtYXpvbi5jb20g
-SW5jLiBMPVNlYXR0bGUgU1Q9V2FzaGluZ3RvbiBDPVVTMB4XDTE4MTIwMzExMzIx
-MloXDTQ5MTIzMTIzNTk1OVowYDEcMBoGA1UEAxMTQVdTIElvVCBDZXJ0aWZpY2F0
-ZTEhMB8GA1UEChMYSW5maW5lb24gVGVjaG5vbG9naWVzIEFHMQswCQYDVQQGEwJE
-RTEQMA4GA1UECBMHR2VybWFueTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABKmo
-qt467VE/vP/cJ26J8kW3CzgLPZ24Hxm9OlbgcMjBGIm5Y1gtLPzDgyKd9wjFBgw9
-6LH58T4f2u6QEzCxF++jYDBeMB8GA1UdIwQYMBaAFJBlzDdR/Bj38EHXlSbFxD8B
-BoY8MB0GA1UdDgQWBBQuV99UXBw8gKzEATJYYmTqOgXXJDAMBgNVHRMBAf8EAjAA
-MA4GA1UdDwEB/wQEAwIHgDANBgkqhkiG9w0BAQsFAAOCAQEAEZDlgBfXeB+uO8bq
-TozU7Em8sSjSh7S7JoTH0BYR+7/Y4BX/ENEF3Pj3LgQfs2ybG6bY4SawGL7J+J5Z
-eZbt1ycOJFTanzJcLdid0CjLYFmzJM5doOac2r4Q0fXspx5Cc7tO2ZLtkeIqIi8C
-c5kCgy7NY2cR6okuOzC+hf1OXnRfcTmxidN/r958GKbav+Q1FTSUNUMJgje/xkB+
-ZV8QgfYgQlC58D1nqIK4y9t/0qIpUO0bgfSJSyjw6KcC3Hu8GdLUVbI1WnGlvGYj
-ph3JvHrhAcBP4ryT4jl7r+ZazJdeo7dF9nJgjQtXduiknF/yVEzqrCYrKxLPC7WD
-IsRITg==
------END CERTIFICATE-----
-```
-
-```console
 $ openssl x509 --in optiga.pem --inform PEM --out optiga.der --outform DER
 ```
 
 ```console
-$  sudo ../executables/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/optiga.der
+$  sudo ../executables/<<platfrom_build_name>/optiga_upload_crt -f /dev/i2c-1 -c optiga.der
 OPTIGA(TM) Trust X initialized.
 
 ********************    Certificate read        ********************
