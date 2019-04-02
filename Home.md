@@ -40,15 +40,19 @@
 
 
 <a name="build_from_sources"></a>
-# [Optional] Get the code and prepare your environment
+### Get the code and prepare your environment
 
-In the MSYS2 (32 bit version) terminal launch the following command to retrieve the tool to personalize the OPTIGA™ Trust chip
+Download the latest version of the Personalization AppNote either by cloning recursively its repository by issuing the following command
 
 ```console
 $ git clone --recursive https://github.com/Infineon/personalize-optiga-trust-x
 ```
 
-Afterwords you need to build it:
+Or directly downloading the latest [release](https://github.com/Infineon/personalize-optiga-trust-x/releases)
+
+#### [Optional] How to build sources:
+
+In the Linux terminal or 
 
 ```console
 $ cd personalize-optiga-trust-x/source
@@ -238,7 +242,11 @@ Your binaries are ready to be used and can be found in the folder bin in the roo
 <a name="usage_examples"></a>
 ### Usage examples for binaries
 
-Assuming you have build the setup for Rapsberry Pi 3 (`make rpi3`).
+The precompiled binaries can be found in the [bin](https://github.com/Infineon/personalize-optiga-trust-x/tree/master/bin) directory of the repository. For instance instead of the the command listed below on windows (in this case you need to have an the OPTIGA™ Trust Perso Shield connected), you can use 
+```console
+$ ../bin/libusb_win_x86/optiga_generate_csr -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
+```
+
 ```console
 $ sudo ../bin/rpi3_linux_arm/optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
 ```
