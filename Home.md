@@ -1,3 +1,4 @@
+
 <a name="top"></a>
 
 [tocstart]: # (toc start)
@@ -33,13 +34,13 @@
   * Make sure the AWS CLI is installed on your system. For more information, see [Installing the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/installing.html)
   * Run `aws configure` to configure the AWS CLI. For more information, see [Configuring the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
   * Use the following command to install the boto3 Python module: `$  pip install boto3`
-* Install [MSYS2](https://www.msys2.org/)
+* [Optional] Install [MSYS2](https://www.msys2.org/)
   * Install Git client by executing the `pacman -S git git-gui` command in the MSYS2 environment
   * _**Note: We recommend to use the 32bit version of the MSYS2 launcher, i.e. MSYS2 MinGW 32-bit**_ 
 
 
 <a name="build_from_sources"></a>
-# Get the code and prepare your environment
+# [Optional] Get the code and prepare your environment
 
 In the MSYS2 (32 bit version) terminal launch the following command to retrieve the tool to personalize the OPTIGA™ Trust chip
 
@@ -62,7 +63,7 @@ During the build process you should see console output similar to the one below.
 
 ```console
 mkdir -p ./build
-mkdir -p ./../executables
+mkdir -p ./../bin
 make -C ./mbedtls-2.6.0/ no_test
 make[1]: Entering directory '/home/pi/personalize-optiga-trust-x/source/mbedtls-2.6.0'
 make[2]: Entering directory '/home/pi/personalize-optiga-trust-x/source/mbedtls-2.6.0/library'
@@ -226,20 +227,20 @@ In file included from optiga_generate_csr.c:54:0:
 optiga_generate_csr.c:102:30: warning: format ‘%lu’ expects argument of type ‘long unsigned int’, but argument 2 has type ‘size_t {aka unsigned int}’ [-Wformat=]
      mbedtls_printf( " Size %lu\n", *sig_len);
                               ^
-Linking ../executables/optiga_generate_csr
+Linking ../bin/optiga_generate_csr
 Compiling optiga_upload_crt.c
-Linking ../executables/optiga_upload_crt
+Linking ../bin/optiga_upload_crt
 ```
 </details>
 
-Your binaries are ready to be used and can be found in the folder executables in the root directory of your project
+Your binaries are ready to be used and can be found in the folder bin in the root directory of your project
 
 <a name="usage_examples"></a>
 ### Usage examples for binaries
 
 Assuming you have build the setup for Rapsberry Pi 3 (`make rpi3`).
 ```console
-$ sudo ../executables/rpi3_linux_arm/optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
+$ sudo ../bin/rpi3_linux_arm/optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
 ```
 * `-f /dev/i2c-1` Path to the i2c device to which # Infineon's OPTIGA&trade; Trust X is connected
 * `-o optiga.csr` Path to a file, where a generated Certificate Signing Request will be stored
@@ -266,7 +267,7 @@ $ openssl x509 -in ../IO_files/certificate_in_pem.pem -inform PEM -out ../IO_fil
 Upload the result certificate onto the security chip
 
 ```console
-$ sudo ../executables/rpi3_linux_arm/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/certificate_in_der.der -o 0xE0E1
+$ sudo ../bin/rpi3_linux_arm/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/certificate_in_der.der -o 0xE0E1
 ```
 * `-f /dev/i2c-1` Path to the i2c device to which # Infineon's OPTIGA&trade; Trust X is connected
 * `-c certificate_in_der.der` DER encoded certificate which you want to upload to the device
@@ -362,7 +363,7 @@ It is safer to use at least two dependent CA-structures, where a higher CA has l
 ## Personalize the Trust X
 
 ```console
-$ sudo ./optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
+$ sudo ../bin/rpi3_linux_arm/optiga_generate_csr -f /dev/i2c-1 -o ../IO_files/optiga.csr -i ../IO_files/config.jsn
 Data read:
 {
         "CN":   "AWS IoT Certificate",
@@ -486,11 +487,7 @@ R5sAR7Czz+gzo8gWAsINtAWpBs9IKy6NGtr13iU=
 ```
 
 ```console
-$ openssl x509 --in ../IO_files/optiga_certificate.pem --inform PEM --out ../IO_files/optiga_certificate.der --outform DER
-```
-
-```console
-$ sudo ../executables/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/optiga_certificate.der
+$ sudo ../bin/rpi3_linux_arm/optiga_upload_crt -f /dev/i2c-1 -c ../IO_files/optiga_certificate.pem
 OPTIGA(TM) Trust X initialized.
 
 ********************    Certificate read        ********************
@@ -533,7 +530,7 @@ Open the file `configure.json` and fill in the following details:
 * policy_name: Name of the policy you want to create or you already have created
 * certificate_objectid: Certificate Object ID on the OPTIGA™ Trust device. Possible values are `0xE0E1`,`0xE0E2`,`0xE0E3`. `0xE0E1` is default
 * privatekey_objectid: Private Key Object ID on the OPTIGA™ Trust device. Possible values are `0xE0F1`,`0xE0F2`,`0xE0F3`. `0xE0F1` is default
-* executable_path: path to your executables, whcih you get after competing the "building sources" step
+* executable_path: path to your bin, whcih you get after competing the "building sources" step
 * i2c_device: In case if you have a raw communciation via GPIO you need to put here you i2c device, for instance /dev/i2c-1
 
 ### To run the configuration script
@@ -553,7 +550,7 @@ Using this repository you can generate a new CSR which can be used to issue a ne
 Additionally to the requirements mentioned above ypu need to install an [AWS Command Line Interface](AWS Command Line Interface) which is available as a packet for many platforms; e.g. it can be installed on Raspberry Pi by using the following [guidance](https://iotbytes.wordpress.com/aws-iot-cli-on-raspberry-pi/) [_Note: you need to have a valid AWS account for this_].
 
 ```console
-$ cd <root_folder_of_the_app_note>/executables
+$ cd <root_folder_of_the_app_note>/bin
 $ sudo ./<platfrom_build_name>/optiga_generate_csr -f /dev/i2c-1 -o ../../IO_files/optiga.csr -i ../../IO_files/config.jsn
 Data read:
 {
@@ -586,11 +583,7 @@ $ aws iot create-certificate-from-csr --region <your-region-eg-us-east-2> --cert
 ```
 
 ```console
-$ openssl x509 --in optiga.pem --inform PEM --out optiga.der --outform DER
-```
-
-```console
-$  sudo ../executables/<<platfrom_build_name>/optiga_upload_crt -f /dev/i2c-1 -c optiga.der
+$  sudo ../bin/<<platfrom_build_name>/optiga_upload_crt -f /dev/i2c-1 -c optiga.pem
 OPTIGA(TM) Trust X initialized.
 
 ********************    Certificate read        ********************
